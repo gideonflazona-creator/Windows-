@@ -1,3 +1,4 @@
+
 name: Build VinzChess Desktop
 
 on:
@@ -8,9 +9,7 @@ on:
 
 defaults:
   run:
-    # Change this to '.' if main.js/package.json sit at repo root.
-    # Change this to 'VinzChessDesktop' if they sit inside that subfolder.
-    working-directory: .
+    working-directory: VinzChessDesktop
 
 jobs:
   build-windows:
@@ -25,7 +24,7 @@ jobs:
         run: |
           for f in main.js preload.js package.json assets/chess_overlay.js.vdat renderer/menu.html; do
             if [ ! -f "$f" ]; then
-              echo "MISSING: $f — check that all VinzChessDesktop files are committed to this path, and that 'working-directory' above matches your repo layout."
+              echo "MISSING: $f — check that all VinzChessDesktop files are committed under the VinzChessDesktop/ folder at repo root."
               exit 1
             fi
           done
@@ -53,7 +52,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VinzChess-Windows
-          path: dist/**
+          path: VinzChessDesktop/dist/**
           if-no-files-found: error
           retention-days: 30
 
@@ -69,7 +68,7 @@ jobs:
         run: |
           for f in main.js preload.js package.json assets/chess_overlay.js.vdat renderer/menu.html; do
             if [ ! -f "$f" ]; then
-              echo "MISSING: $f — check that all VinzChessDesktop files are committed to this path, and that 'working-directory' above matches your repo layout."
+              echo "MISSING: $f — check that all VinzChessDesktop files are committed under the VinzChessDesktop/ folder at repo root."
               exit 1
             fi
           done
@@ -93,6 +92,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: VinzChess-macOS
-          path: dist/**
+          path: VinzChessDesktop/dist/**
           if-no-files-found: error
           retention-days: 30
